@@ -106,4 +106,15 @@ def find_first_at_least(sorted_data: list[int], target: int) -> int:
     Target Time Complexity: O(log n) | Target Space Complexity: O(1)
     """
     # TODO (Commit 5): Implement iteratively (eliminating tail recursion) in O(log n) time, O(1) space
-    pass
+    low = 0
+    high = len(sorted_data)
+
+    while low < high:
+        mid = (low + high) // 2
+
+        if sorted_data[mid] < target:
+            low = mid + 1
+        else:
+            high = mid
+
+    return low
